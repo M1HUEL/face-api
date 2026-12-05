@@ -34,10 +34,9 @@ async function startCamera() {
 }
 
 async function detectEmotion() {
-  const deteccion = await faceapi().detectSingleFace(
-    video,
-    new FaceApi.TinyFaceDetectorOptions().withFaceExpression(),
-  );
+  const deteccion = await faceapi
+    .detectSingleFace(video, new faceapi.TinyFaceDetectorOptions())
+    .withFaceExpressions();
   if (deteccion) {
     const expression = deteccion.expressions;
     const mainemotion = getMainEmotion(expression);
@@ -48,7 +47,7 @@ async function detectEmotion() {
 async function init() {
   await loadModels();
   await startCamera();
-  setInterval(detectEmotion, 2000);
+  setInterval(detectEmotion, 500);
 }
 
 function updateUi(emotion) {
